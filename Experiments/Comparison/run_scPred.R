@@ -16,7 +16,8 @@ run_scPred<-function(DataPath,LabelsPath,CV_RDataPath,OutputDir,GeneOrderPath = 
   NumGenes : Number of genes used in case of feature selection (integer), default is NULL.
   "
   
-  Data <- read.csv(DataPath,row.names = 1)
+  Data <- read.csv(DataPath,row.names = 1)  # row.names = 1 表示把第一列当成行索引（Index）
+  # as.matrix() / as.vector()： 类似于 C++ 的强制类型转换 (int*)
   Labels <- as.matrix(read.csv(LabelsPath))
   load(CV_RDataPath)
   Labels <- as.vector(Labels[,col_Index])
